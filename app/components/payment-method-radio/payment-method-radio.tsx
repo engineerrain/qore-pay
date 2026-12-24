@@ -1,4 +1,3 @@
-import { Circle, CircleCheck } from "lucide-react";
 import {
   createContext,
   useContext,
@@ -6,6 +5,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { mergeClasses } from "@/lib/utilities";
+import { Circle, CircleCheck } from "lucide-react";
 
 export interface PaymentMethodRadioProps {
   /** Optional DOM id for the underlying radio input. */
@@ -114,7 +115,8 @@ export function PaymentMethodRadioGroup({
         aria-describedby={error ? errorId : undefined}
       >
         {label && (
-          <legend
+          <label
+            htmlFor={name}
             className={
               srOnlyLabel
                 ? "sr-only"
@@ -122,7 +124,7 @@ export function PaymentMethodRadioGroup({
             }
           >
             {label}
-          </legend>
+          </label>
         )}
 
         {children}
@@ -251,8 +253,4 @@ export function PaymentMethodRadio({
       )}
     </label>
   );
-}
-
-function mergeClasses(...classes: Array<string | undefined>): string {
-  return classes.filter(Boolean).join(" ");
 }
