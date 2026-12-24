@@ -1,15 +1,175 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Brand & Accent Colors (Wise defaults; overridden on <html> per brand during SSR) */
+  --color-primary: #9FE870;
+  --color-on-primary: #163300;
+  --color-primary-hover: #CDFFAD;
+  --color-primary-container: #E2F6D5;
+  --color-on-primary-container: #163300;
+  --color-secondary: #163300;
+  --color-on-secondary: #FFFFFF;
+
+  /* Surfaces & Text */
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0E0F0C;
+  --color-surface-canvas: #E8EBE6;
+  --color-surface-container: #F2F5F0;
+  --color-surface-container-high: #E0E3DE;
+  --color-on-surface-variant: #454745;
+
+  /* Borders & Outlines */
+  --color-outline: #868685;
+  --color-outline-variant: #C4C7C3;
+
+  /* Semantic Status */
+  --color-positive: #187932;
+  --color-on-positive: #FFFFFF;
+  --color-positive-container: #E2F6D5;
+  --color-on-positive-container: #054D28;
+  --color-warning: #FFD11A;
+  --color-on-warning: #4A3B1C;
+  --color-negative: #D03238;
+  --color-on-negative: #FFFFFF;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-page-mobile: 16px;
+  --spacing-page-desktop: 32px;
+
+  /* Typography Families */
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  /* Typography Scale */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-lg--font-weight: 900;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 32px;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 900;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 900;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.02em;
+  --text-headline-lg-mobile--font-weight: 900;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-md--font-weight: 800;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.01em;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.01em;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  /* Motion & Transitions */
+  --transition-duration-button-press: 120ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-duration-surface-exit: 150ms;
+
+  --transition-delay-button-press: 0ms;
+  --transition-delay-surface-enter: 0ms;
+  --transition-delay-surface-exit: 0ms;
+
+  --ease-button-press: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Expose non-Tailwind alias variables from the design token reference */
+:root {
+  --radius-default: var(--radius);
+  --space-xs: var(--spacing-xs);
+  --space-sm: var(--spacing-sm);
+  --space-md: var(--spacing-md);
+  --space-lg: var(--spacing-lg);
+  --space-xl: var(--spacing-xl);
+  --space-2xl: var(--spacing-2xl);
+  --space-page-mobile: var(--spacing-page-mobile);
+  --space-page-desktop: var(--spacing-page-desktop);
+  --duration-button-press: var(--transition-duration-button-press);
+  --duration-surface-enter: var(--transition-duration-surface-enter);
+  --duration-surface-exit: var(--transition-duration-surface-exit);
+  --delay-button-press: var(--transition-delay-button-press);
+  --delay-surface-enter: var(--transition-delay-surface-enter);
+  --delay-surface-exit: var(--transition-delay-surface-exit);
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  font-family: var(--font-body);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+/* Autofill background for input fields */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px var(--color-surface) inset !important;
 }
