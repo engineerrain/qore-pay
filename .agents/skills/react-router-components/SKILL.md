@@ -52,6 +52,8 @@ export type { UserCardProps } from "./user-card";
 - Order each file: imports, types, constants, component, helpers.
 - Use the project's existing class-merging and variant helpers (such as `cn` or `cva`).
 - Write complete class names. Don't build them like `` `bg-${color}` ``, because Tailwind can't detect them.
+- Use Tailwind v4 canonical variant shorthands (`has-checked:`, `has-focus-visible:`, `has-disabled:`, `group-has-checked:`, `not-group-has-checked:`) instead of arbitrary `has-[:...]` brackets (`suggestCanonicalClasses`).
+- Never apply two utilities that set the same CSS property on the same element (such as `hidden` with `group-has-checked:inline-flex`), to avoid `cssConflict` warnings.
 
 ## Accessibility and inclusivity (target WCAG 2.2 AA)
 - Use semantic HTML first: `button` for actions, `Link` for navigation. Add ARIA only when HTML can't do the job.
