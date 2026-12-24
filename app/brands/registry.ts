@@ -53,7 +53,10 @@ export const BRAND_REGISTRY: Record<BrandId, BrandConfig> = {
     domain: "localhost",
     url: "https://qorepay.example.com",
     domains: ["qorepay.example.com", "localhost"],
-    assets: cdnAssets("default"),
+    assets: {
+      ...cdnAssets("default"),
+      faviconUrl: "/favicon.svg",
+    },
     enabledPaymentMethods: ["card", "ach", "blitzpay", "crypto"],
     ui: {
       showLogo: true,

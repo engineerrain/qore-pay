@@ -53,14 +53,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content={brand.theme.primary} />
         <link
           rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href={brand.assets.faviconUrl}
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
+          type={
+            brand.assets.faviconUrl.endsWith(".svg")
+              ? "image/svg+xml"
+              : "image/png"
+          }
           href={brand.assets.faviconUrl}
         />
         <Meta />
