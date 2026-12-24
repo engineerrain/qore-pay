@@ -36,7 +36,7 @@ export interface PaymentMethodRadioProps {
 
 export interface PaymentMethodRadioGroupProps {
   /** Accessible group label rendered as a legend. */
-  label: string;
+  label?: string;
   /** Visually hides the legend while keeping it for screen readers. */
   srOnlyLabel?: boolean;
   /** Optional shared form field name for child radios. */
@@ -113,15 +113,17 @@ export function PaymentMethodRadioGroup({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
       >
-        <legend
-          className={
-            srOnlyLabel
-              ? "sr-only"
-              : "font-label text-label-md text-on-surface pb-xs"
-          }
-        >
-          {label}
-        </legend>
+        {label && (
+          <legend
+            className={
+              srOnlyLabel
+                ? "sr-only"
+                : "font-label text-label-md text-on-surface pb-xs"
+            }
+          >
+            {label}
+          </legend>
+        )}
 
         {children}
 
