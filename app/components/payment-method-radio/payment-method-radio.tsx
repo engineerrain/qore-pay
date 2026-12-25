@@ -108,7 +108,7 @@ export function PaymentMethodRadioGroup({
     >
       <fieldset
         className={mergeClasses(
-          "rounded-md bg-surface-canvas p-md flex flex-col gap-sm border-0 min-w-0",
+          "rounded-md bg-surface-canvas flex flex-col gap-sm border-0 min-w-0",
           className,
         )}
         aria-invalid={error ? true : undefined}
