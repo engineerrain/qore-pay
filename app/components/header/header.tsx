@@ -26,7 +26,7 @@ export interface HeaderProps {
 }
 
 const ACTION_BUTTON_CLASSES =
-  "inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface shrink-0 cursor-pointer hover:bg-surface-container transition-colors duration-button-press ease-button-press motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
+  "inline-flex items-center justify-center w-max p-2 rounded-full bg-surface border border-outline-variant text-on-surface shrink-0 cursor-pointer hover:bg-surface-container transition-colors duration-button-press ease-button-press motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 
 export function Header({
   steps = [],
@@ -72,7 +72,12 @@ interface HeaderActionOptions {
   icon: ReactNode;
 }
 
-function renderHeaderAction({ onClick, to, label, icon }: HeaderActionOptions) {
+export function renderHeaderAction({
+  onClick,
+  to,
+  label,
+  icon,
+}: HeaderActionOptions) {
   if (to) {
     return (
       <Link to={to} aria-label={label} className={ACTION_BUTTON_CLASSES}>
