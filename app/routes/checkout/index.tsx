@@ -4,10 +4,10 @@ import { redirect } from "react-router";
 export const loader = () => {
   const psp = "APTPAY" as PaymentProvider;
   if (psp === PaymentProvider.APTPAY || psp === PaymentProvider.APTPULL) {
-    return redirect("/checkout/1");
+    return redirect("/checkout/chn-01");
   }
   if (psp === PaymentProvider.APPROVELY) {
-    return redirect("/checkout/2");
+    return redirect("/checkout/chn-02");
   }
 };
 
