@@ -1,10 +1,14 @@
+import { Wallet } from "lucide-react";
+
 import { Button } from "@/components/button";
 import { Card } from "@/components/card";
-import { renderHeaderAction } from "@/components/header/header";
-import { Checkbox, SegmentedToggle, TextInput } from "@/components/input";
-import { ArrowLeft, Wallet } from "lucide-react";
+import { TextInput } from "@/components/input";
 
-const CardForm = () => {
+interface Props {
+  onContinue: VoidFunction;
+}
+
+const CardForm = ({ onContinue }: Props) => {
   return (
     <Card className="w-full space-y-md">
       <h2 className="font-semibold text-title-lg text-on-surface">
@@ -30,7 +34,7 @@ const CardForm = () => {
         <TextInput label="ZIP Code" className="flex-1" />
       </div>
 
-      <Button>Submit</Button>
+      <Button onClick={onContinue}>Submit</Button>
     </Card>
   );
 };
