@@ -14,6 +14,13 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+const viewMap: Record<View, View> = {
+  method: "method",
+  payment: "method",
+  summary: "payment",
+  confirmation: "summary",
+};
+
 type View = "payment" | "method" | "summary" | "confirmation";
 
 export default function ApyPayPull() {
@@ -28,10 +35,20 @@ export default function ApyPayPull() {
     return "pending";
   };
 
+  const onGoBack = () => {
+    setView(viewMap[view]);
+    setSteps((prev) => {
+      const newSteps = [...prev];
+      newSteps.pop();
+
+      return newSteps;
+    });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-surface-canvas text-on-surface">
       <Header
-        onBack={() => setView("method")}
+        onBack={onGoBack}
         onClose={() => {}}
         steps={[
           { id: "method", status: determineStatus("method"), label: "Method" },
