@@ -1,7 +1,11 @@
 import { Card } from "@/components/card";
 import { Checkbox, SegmentedToggle, TextInput } from "@/components/input";
 
-const ACHForm = () => {
+interface Props {
+  onContinue: VoidFunction;
+}
+
+const ACHForm = ({ onContinue }: Props) => {
   return (
     <Card className="w-full space-y-md">
       <h2 className="font-semibold text-title-lg text-on-surface">
